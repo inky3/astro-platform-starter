@@ -1,19 +1,120 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const stats = [
+    { n: 'แจ้งง่าย', d: 'ผ่าน LINE ไม่ต้องติดตั้งแอปเพิ่ม' },
+    { n: 'ส่งตรง', d: 'ถึงหน่วยงานที่รับผิดชอบพื้นที่' },
+    { n: 'ติดตามได้', d: 'เห็นสถานะทุกขั้นตอนแบบโปร่งใส' }
+];
+const issues = ['🕳️ ถนน/ทางเท้าชำรุด', '💡 ไฟฟ้าส่องสว่างดับ', '🗑️ ขยะ/ความสะอาด', '🌊 น้ำท่วม/ท่อระบายน้ำ', '🌳 ต้นไม้กีดขวาง', '🚗 จราจร/ป้ายจราจร', '🔊 เสียงรบกวน', '🐕 สัตว์จรจัด'];
 ---
 
-<Layout title="bye">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Traffy Fondue | คู่มือการใช้งานแพลตฟอร์มแจ้งปัญหาเมือง">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white">
+        <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-fondue-300/40 blur-3xl"></div>
+        <div class="absolute -left-24 top-40 h-72 w-72 rounded-full bg-brand-200/60 blur-3xl"></div>
+        <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
+            <div>
+                <span class="eyebrow">คู่มือการใช้งานอย่างเป็นทางการ</span>
+                <h1 class="mt-5 text-4xl sm:text-5xl">
+                    เจอปัญหาเมือง<br />
+                    <span class="text-brand-500">แจ้งง่าย ๆ</span> ผ่าน <span class="relative whitespace-nowrap">Traffy Fondue<span class="absolute inset-x-0 bottom-1 -z-10 h-3 bg-fondue-300/70"></span></span>
+                </h1>
+                <p class="mt-6 max-w-lg text-lg text-slate-600">
+                    แพลตฟอร์มที่เชื่อมประชาชนกับหน่วยงานรัฐ ให้ทุกปัญหาในเมืองถูกแจ้ง ส่งต่อ และแก้ไขได้อย่างรวดเร็วและโปร่งใส
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="/citizen" class="btn-primary">ฉันเป็นประชาชน →</a>
+                    <a href="/agency" class="btn-ghost">ฉันเป็นหน่วยงาน</a>
+                </div>
+            </div>
+            <!-- Phone mockup -->
+            <div class="mx-auto w-full max-w-xs">
+                <div class="rounded-[2.5rem] border-8 border-ink bg-white p-4 shadow-2xl">
+                    <div class="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <img src="/favicon.svg" alt="" class="h-8 w-8" />
+                        <div class="text-sm font-semibold">Traffy Fondue <span class="block text-xs font-normal text-slate-400">LINE Official Account</span></div>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-brand-500 px-3 py-2 text-white">ไฟทางหน้าซอยดับมา 3 วันแล้วครับ 💡</div>
+                        <div class="ml-auto h-24 w-40 rounded-2xl bg-gradient-to-br from-slate-300 to-slate-500"></div>
+                        <div class="ml-auto w-fit rounded-2xl rounded-br-sm bg-brand-500 px-3 py-2 text-white">📍 ตำแหน่งปัจจุบัน</div>
+                        <div class="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-3 py-2">ได้รับเรื่องแล้ว ✅ ส่งต่อให้หน่วยงานที่รับผิดชอบเรียบร้อย</div>
+                        <div class="flex items-center gap-2 rounded-xl bg-fondue-300/40 px-3 py-2 text-xs font-medium">
+                            <span class="h-2 w-2 rounded-full bg-fondue-500"></span> สถานะ: กำลังดำเนินการ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="mx-auto -mt-6 max-w-6xl px-5">
+        <div class="grid gap-4 sm:grid-cols-3">
+            {stats.map((s) => (
+                <div class="card text-center">
+                    <p class="text-2xl font-bold text-brand-600">{s.n}</p>
+                    <p class="mt-1 text-slate-600">{s.d}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mx-auto max-w-6xl px-5 py-20">
+        <div class="mx-auto max-w-3xl text-center">
+            <span class="eyebrow">Traffy Fondue คืออะไร?</span>
+            <h2 class="mt-4 text-3xl sm:text-4xl">ระบบบริหารจัดการปัญหาเมืองแบบมีส่วนร่วม</h2>
+            <p class="mt-4 text-lg text-slate-600">
+                Traffy Fondue พัฒนาโดยศูนย์เทคโนโลยีอิเล็กทรอนิกส์และคอมพิวเตอร์แห่งชาติ (NECTEC) สวทช. ช่วยให้ประชาชนแจ้งปัญหาพร้อมรูปภาพและพิกัด
+                และช่วยให้หน่วยงานรับเรื่อง มอบหมายงาน และรายงานผลได้ในระบบเดียว
+            </p>
+        </div>
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
+            {issues.map((i) => <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-sm">{i}</span>)}
+        </div>
+    </section>
+
+    <!-- Flow -->
+    <section class="bg-slate-50 py-20">
+        <div class="mx-auto max-w-6xl px-5">
+            <h2 class="text-center text-3xl sm:text-4xl">เส้นทางของหนึ่งเรื่องร้องเรียน</h2>
+            <div class="mt-12 grid gap-4 md:grid-cols-4">
+                {[
+                    ['📸', 'ประชาชนแจ้ง', 'ถ่ายรูป ระบุตำแหน่ง และอธิบายปัญหา'],
+                    ['📨', 'ระบบส่งต่อ', 'จัดส่งเรื่องให้หน่วยงานที่ดูแลพื้นที่'],
+                    ['🛠️', 'หน่วยงานแก้ไข', 'มอบหมายเจ้าหน้าที่และอัปเดตความคืบหน้า'],
+                    ['⭐', 'ปิดงานและประเมิน', 'แนบรูปผลงาน ประชาชนให้คะแนนความพึงพอใจ']
+                ].map(([icon, t, d], i) => (
+                    <div class="card relative">
+                        <span class="absolute right-5 top-5 text-sm font-bold text-slate-300">0{i + 1}</span>
+                        <div class="text-3xl">{icon}</div>
+                        <h3 class="mt-3 text-lg">{t}</h3>
+                        <p class="mt-1 text-sm text-slate-600">{d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Choose path -->
+    <section class="mx-auto max-w-6xl px-5 py-20">
+        <h2 class="text-center text-3xl sm:text-4xl">เลือกคู่มือที่เหมาะกับคุณ</h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+            <a href="/citizen" class="group card block p-8 transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-3xl">🙋</div>
+                <h3 class="mt-5 text-2xl">สำหรับประชาชน</h3>
+                <p class="mt-2 text-slate-600">เรียนรู้วิธีแจ้งปัญหาผ่าน LINE การเขียนรายละเอียดให้ชัดเจน และการติดตามสถานะเรื่องที่แจ้ง</p>
+                <span class="mt-6 inline-block font-semibold text-brand-600 group-hover:underline">อ่านคู่มือประชาชน →</span>
+            </a>
+            <a href="/agency" class="group card block p-8 transition hover:-translate-y-1 hover:border-fondue-300 hover:shadow-xl">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-fondue-300/40 text-3xl">🏛️</div>
+                <h3 class="mt-5 text-2xl">สำหรับหน่วยงาน</h3>
+                <p class="mt-2 text-slate-600">ขั้นตอนเข้าร่วมระบบ การรับเรื่อง มอบหมายงาน อัปเดตสถานะ และใช้แดชบอร์ดวิเคราะห์ข้อมูล</p>
+                <span class="mt-6 inline-block font-semibold text-fondue-500 group-hover:underline">อ่านคู่มือหน่วยงาน →</span>
+            </a>
+        </div>
+    </section>
 </Layout>

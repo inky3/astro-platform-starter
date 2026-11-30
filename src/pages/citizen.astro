@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+
+const steps = [
+    {
+        title: 'เพิ่มเพื่อน LINE @traffyfondue',
+        body: 'ค้นหา LINE ID “@traffyfondue” หรือสแกน QR Code จากเว็บไซต์ traffy.in.th แล้วกดเพิ่มเพื่อน ไม่ต้องสมัครสมาชิกหรือติดตั้งแอปพลิเคชันเพิ่มเติม',
+        tips: ['ใช้งานได้ฟรี ตลอด 24 ชั่วโมง', 'ใช้ได้ทั้งบนมือถือ iOS และ Android']
+    },
+    {
+        title: 'ถ่ายรูปปัญหาที่พบ',
+        body: 'ส่งรูปภาพที่เห็นปัญหาชัดเจนเข้าไปในแชต รูปภาพช่วยให้เจ้าหน้าที่ประเมินสถานการณ์และเตรียมอุปกรณ์ได้ถูกต้อง',
+        tips: ['ถ่ายให้เห็นทั้งตัวปัญหาและสภาพแวดล้อมโดยรอบ', 'หลีกเลี่ยงการถ่ายใบหน้าหรือทะเบียนรถของผู้อื่น']
+    },
+    {
+        title: 'ส่งตำแหน่งที่เกิดปัญหา',
+        body: 'กดแชร์ตำแหน่ง (Location) ในจุดที่พบปัญหา ระบบจะใช้พิกัดเพื่อส่งเรื่องให้หน่วยงานที่รับผิดชอบพื้นที่นั้นโดยอัตโนมัติ',
+        tips: ['เปิด GPS ของโทรศัพท์ก่อนแชร์ตำแหน่ง', 'หากไม่ได้อยู่หน้างาน ให้เลื่อนหมุดไปยังจุดที่ถูกต้อง']
+    },
+    {
+        title: 'อธิบายรายละเอียดและเลือกประเภทปัญหา',
+        body: 'พิมพ์อธิบายสั้น ๆ ว่าเกิดอะไรขึ้น ตั้งแต่เมื่อไร และส่งผลกระทบอย่างไร แล้วเลือกประเภทปัญหาที่ใกล้เคียงที่สุด',
+        tips: ['ตัวอย่าง: “ฝาท่อระบายน้ำหาย หน้าซอย 12 เสี่ยงอันตรายต่อรถจักรยานยนต์”', 'ระบุจุดสังเกต เช่น ใกล้ร้านค้าหรือป้ายรถเมล์']
+    },
+    {
+        title: 'รับเลขเรื่องและติดตามสถานะ',
+        body: 'เมื่อส่งเรื่องสำเร็จ จะได้รับรหัสเรื่อง (Ticket ID) ระบบจะแจ้งเตือนทาง LINE ทุกครั้งที่สถานะเปลี่ยน และสามารถเปิดดูรายละเอียดผ่านลิงก์ที่ได้รับ',
+        tips: ['เก็บรหัสเรื่องไว้สำหรับอ้างอิง', 'ดูรูปภาพผลการแก้ไขที่เจ้าหน้าที่แนบมาได้']
+    },
+    {
+        title: 'ให้คะแนนความพึงพอใจ',
+        body: 'เมื่อหน่วยงานแก้ไขเสร็จ ระบบจะชวนให้ประเมินผล คะแนนของคุณช่วยให้หน่วยงานพัฒนาการให้บริการได้ดียิ่งขึ้น'
+    }
+];
+
+const statuses = [
+    { c: 'bg-slate-400', t: 'รอรับเรื่อง', d: 'เรื่องเข้าสู่ระบบ รอหน่วยงานตรวจสอบ' },
+    { c: 'bg-brand-500', t: 'กำลังดำเนินการ', d: 'หน่วยงานรับเรื่องและกำลังแก้ไข' },
+    { c: 'bg-fondue-500', t: 'ส่งต่อ', d: 'ส่งให้หน่วยงานอื่นที่รับผิดชอบโดยตรง' },
+    { c: 'bg-emerald-500', t: 'เสร็จสิ้น', d: 'แก้ไขแล้ว พร้อมรูปภาพยืนยันผล' }
+];
+
+const faq = [
+    { q: 'ต้องเสียค่าใช้จ่ายหรือไม่?', a: 'ไม่มีค่าใช้จ่าย ประชาชนทุกคนสามารถแจ้งปัญหาผ่าน Traffy Fondue ได้ฟรี' },
+    { q: 'ข้อมูลส่วนตัวของฉันจะถูกเปิดเผยหรือไม่?', a: 'ข้อมูลส่วนบุคคลของผู้แจ้งจะไม่ถูกแสดงต่อสาธารณะ ข้อมูลที่เปิดเผยจะเป็นเพียงรายละเอียดของปัญหา รูปภาพ และตำแหน่งเท่านั้น' },
+    { q: 'แจ้งเรื่องแล้วนานแค่ไหนจึงจะได้รับการแก้ไข?', a: 'ขึ้นอยู่กับประเภทปัญหาและหน่วยงานที่รับผิดชอบ บางเรื่องแก้ไขได้ภายในวันเดียว ส่วนงานที่ต้องใช้งบประมาณอาจใช้เวลานานกว่า คุณสามารถติดตามความคืบหน้าได้ตลอด' },
+    { q: 'ถ้าแจ้งผิดพื้นที่หรือผิดประเภทต้องทำอย่างไร?', a: 'ไม่ต้องกังวล หน่วยงานสามารถส่งต่อเรื่องไปยังผู้รับผิดชอบที่ถูกต้องได้ในระบบ' },
+    { q: 'เหตุฉุกเฉินควรแจ้งผ่าน Traffy Fondue หรือไม่?', a: 'สำหรับเหตุฉุกเฉินที่เป็นอันตรายต่อชีวิต เช่น อัคคีภัยหรืออุบัติเหตุ กรุณาโทร 191 (เหตุด่วนเหตุร้าย) 199 (ดับเพลิง) หรือ 1669 (การแพทย์ฉุกเฉิน) ทันที' }
+];
+---
+
+<Layout title="คู่มือสำหรับประชาชน | Traffy Fondue" description="วิธีแจ้งปัญหาเมืองผ่าน LINE @traffyfondue และติดตามสถานะเรื่องร้องเรียน">
+    <section class="bg-gradient-to-b from-brand-50 to-white">
+        <div class="mx-auto max-w-4xl px-5 py-16 text-center md:py-20">
+            <span class="eyebrow">🙋 คู่มือสำหรับประชาชน</span>
+            <h1 class="mt-5 text-4xl sm:text-5xl">แจ้งปัญหาเมืองได้ใน <span class="text-brand-500">6 ขั้นตอน</span></h1>
+            <p class="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
+                พบถนนชำรุด ไฟดับ ขยะล้น หรือน้ำท่วมขัง? แจ้งผ่าน LINE ได้ทันที เรื่องของคุณจะถูกส่งตรงถึงหน่วยงานที่ดูแลพื้นที่
+            </p>
+            <div class="mt-8 inline-flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3">
+                <span class="rounded-lg bg-[#06C755] px-2 py-1 text-sm font-bold text-white">LINE</span>
+                <span class="font-semibold">@traffyfondue</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-5 py-12">
+        <h2 class="mb-10 text-3xl">ขั้นตอนการแจ้งปัญหา</h2>
+        <Steps steps={steps} />
+    </section>
+
+    <section class="bg-slate-50 py-16">
+        <div class="mx-auto max-w-5xl px-5">
+            <h2 class="text-3xl">ความหมายของสถานะเรื่อง</h2>
+            <p class="mt-2 text-slate-600">ติดตามได้ว่าเรื่องของคุณอยู่ในขั้นตอนใด</p>
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {statuses.map((s) => (
+                    <div class="card">
+                        <span class:list={['inline-block h-3 w-3 rounded-full', s.c]}></span>
+                        <h3 class="mt-3 text-lg">{s.t}</h3>
+                        <p class="mt-1 text-sm text-slate-600">{s.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-5 py-16">
+        <h2 class="text-3xl">เคล็ดลับแจ้งเรื่องให้ได้ผลเร็ว</h2>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="card"><div class="text-3xl">🎯</div><h3 class="mt-3 text-lg">หนึ่งเรื่อง หนึ่งปัญหา</h3><p class="mt-1 text-sm text-slate-600">แยกแจ้งแต่ละปัญหา เพื่อให้ส่งถึงหน่วยงานที่ถูกต้อง</p></div>
+            <div class="card"><div class="text-3xl">📍</div><h3 class="mt-3 text-lg">พิกัดต้องแม่นยำ</h3><p class="mt-1 text-sm text-slate-600">ตำแหน่งที่ถูกต้องช่วยให้เจ้าหน้าที่ลงพื้นที่ได้ทันที</p></div>
+            <div class="card"><div class="text-3xl">🤝</div><h3 class="mt-3 text-lg">สุภาพและสร้างสรรค์</h3><p class="mt-1 text-sm text-slate-600">ข้อความที่ชัดเจนและสุภาพช่วยให้การสื่อสารราบรื่น</p></div>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-5 pb-8">
+        <h2 class="mb-6 text-3xl">คำถามที่พบบ่อย</h2>
+        <Faq items={faq} />
+        <div class="mt-12 rounded-3xl bg-brand-500 p-8 text-center text-white">
+            <h2 class="text-2xl text-white">พร้อมช่วยกันทำให้เมืองน่าอยู่แล้วหรือยัง?</h2>
+            <p class="mt-2 text-brand-100">เพิ่มเพื่อน LINE @traffyfondue แล้วเริ่มแจ้งปัญหาแรกของคุณได้เลย</p>
+            <a href="https://www.traffy.in.th/" target="_blank" rel="noopener" class="btn-accent mt-6">ไปที่ traffy.in.th →</a>
+        </div>
+    </section>
+</Layout>
