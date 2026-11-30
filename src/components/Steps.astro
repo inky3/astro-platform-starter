@@ -1,0 +1,31 @@
+---
+interface Step { title: string; body: string; tips?: string[] }
+interface Props { steps: Step[]; accent?: 'brand' | 'fondue' }
+const { steps, accent = 'brand' } = Astro.props;
+---
+
+<ol class="relative space-y-6 border-l-2 border-dashed border-slate-200 pl-8 sm:pl-10">
+    {steps.map((s, i) => (
+        <li class="relative">
+            <span
+                class:list={[
+                    'absolute -left-[3.05rem] flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold ring-4 ring-white sm:-left-[3.55rem]',
+                    accent === 'brand' ? 'bg-brand-500 text-white' : 'bg-fondue-400 text-ink'
+                ]}
+            >
+                {i + 1}
+            </span>
+            <div class="card">
+                <h3 class="text-xl">{s.title}</h3>
+                <p class="mt-2 text-slate-600">{s.body}</p>
+                {s.tips && (
+                    <ul class="mt-4 space-y-1.5 text-sm text-slate-600">
+                        {s.tips.map((t) => (
+                            <li class="flex gap-2"><span class="text-brand-500">✓</span><span>{t}</span></li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+        </li>
+    ))}
+</ol>
